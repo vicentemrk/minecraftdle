@@ -1,0 +1,25 @@
+Prueba solicitudes GET
+En Thunder Client, crea una solicitud nueva, elige GET, pega la URL y pulsa Send.
+
+Consultar el reto diario de objetos en modo normal:
+http://127.0.0.1:8000/api/v1/daily/item/normal/
+Buscar candidatos de objetos:
+http://127.0.0.1:8000/api/v1/candidates/item/?q=dia
+La búsqueda devuelve hasta 15 coincidencias. Copia el id de una de ellas para probar un intento.
+
+3. Envía un intento con POST
+Crea una solicitud POST a:
+
+
+En Body → JSON, envía:
+
+
+Usa el id exacto que devolvió la búsqueda. La respuesta incluye las pistas, si acertaste (solved) y si terminó el reto (game_over).
+
+4. Consulta el reto de crafteo
+Para obtener los datos públicos del reto:
+
+
+Las rutas disponibles están definidas en game/urls.py. 
+Los intentos estándar usan block, item o mob; el reto de recetas tiene sus propios endpoints. 
+Para los POST, selecciona JSON en Thunder Client; las vistas esperan y validan esos datos mediante game/serializers.py.

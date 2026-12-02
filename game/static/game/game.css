@@ -1,0 +1,321 @@
+/* Estilos de la interfaz Minecraftdle y sus diseños responsive. */
+
+:root {
+  color-scheme: dark;
+  font-family: "Courier New", monospace;
+  background: #18251b;
+  color: #f0ead4;
+  --panel: #293a2b;
+  --panel-edge: #526747;
+  --slot: #1d2b20;
+  --green: #357c43;
+  --yellow: #7a5a18;
+  --red: #943d37;
+  --muted: #b7c1aa;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(135deg, transparent 24%, #243326 25%, #243326 26%, transparent 27%) 0 0 / 24px 24px,
+    #18251b;
+}
+
+button, input { font: inherit; }
+button, input {
+  border: 2px solid #71845f;
+  border-radius: 2px;
+  color: #f8f2df;
+  background: #17231a;
+  min-height: 42px;
+}
+
+button { cursor: pointer; }
+button:hover, button:focus-visible {
+  border-color: #e4d27f;
+  outline: 2px solid #e4d27f;
+}
+button:disabled { cursor: wait; opacity: .7; }
+input { padding: 9px 11px; }
+label { display: grid; gap: 8px; font-weight: 700; }
+small, .muted { color: var(--muted); line-height: 1.5; }
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px max(18px, calc((100% - 1120px) / 2));
+  background: #101a12;
+  border-bottom: 4px solid var(--panel-edge);
+}
+
+.brand {
+  color: #f3d982;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-shadow: 2px 2px #4e482a;
+}
+
+.accessibility-controls { display: flex; gap: 18px; }
+.toggle { display: flex; align-items: center; gap: 8px; font-size: .82rem; }
+.toggle input { width: 18px; min-height: 18px; accent-color: #e3c552; }
+.page-shell { width: min(1120px, calc(100% - 28px)); margin: 24px auto 36px; }
+
+.panel {
+  background: var(--panel);
+  border: 3px solid var(--panel-edge);
+  box-shadow: 5px 5px 0 #0d160f;
+  padding: clamp(16px, 3vw, 26px);
+}
+
+.screen { max-width: 920px; margin: 0 auto; }
+.screen h1 { margin: 4px 0 12px; color: #f2d879; font-size: clamp(1.7rem, 5vw, 2.5rem); }
+.screen > p { line-height: 1.6; }
+.eyebrow { color: #b8ca8b; font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; }
+h2 { margin: 0 0 12px; color: #f2d879; font-size: 1.2rem; }
+.profile-form { display: grid; gap: 9px; max-width: 580px; margin-top: 24px; }
+.nickname-row, .guess-row { display: flex; gap: 8px; }
+.nickname-row input, .guess-row input { flex: 1; min-width: 0; }
+.nickname-row button, .primary-button {
+  padding: 9px 18px;
+  background: #647d42;
+  border-color: #91a566;
+  font-weight: 700;
+}
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--panel-edge);
+  background: var(--slot);
+}
+.site-header .player-card { margin: 0; padding: 5px 8px; }
+.player-details { display: grid; gap: 2px; }
+.player-details small { max-width: 180px; font-size: .64rem; }
+.player-card img, .avatar-fallback {
+  width: 56px;
+  height: 56px;
+  border: 2px solid #89966b;
+  background: #17231a;
+  image-rendering: pixelated;
+}
+.site-header .player-card img, .site-header .avatar-fallback { width: 40px; height: 40px; }
+.avatar-fallback { display: grid; place-items: center; color: #f2d879; font-size: 1.5rem; font-weight: 900; }
+.back-button {
+  margin-bottom: 18px;
+  padding: 7px 10px;
+  border: 0;
+  background: transparent;
+  color: #e6d995;
+  text-align: left;
+}
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.mode-card {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 8px;
+  min-height: 142px;
+  padding: 15px;
+  text-align: left;
+  background: var(--slot);
+}
+.mode-card.selected { border-color: #f2d879; box-shadow: inset 0 0 0 1px #f2d879; }
+.mode-card strong { color: #f4dfa0; }
+.mode-card small { font-size: .74rem; }
+.mode-icon { display: flex; align-items: center; min-height: 48px; color: #d6c56a; font-size: 1.7rem; }
+.mode-image { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.difficulty-picker {
+  display: flex;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 20px 0;
+}
+.difficulty-picker legend { margin-bottom: 9px; color: #b8ca8b; font-weight: 700; }
+.difficulty-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #526747;
+  background: var(--slot);
+  cursor: pointer;
+}
+.difficulty-option.selected { border-color: #e4d27f; }
+.difficulty-option input { width: 18px; min-height: 18px; accent-color: #d6c56a; }
+.difficulty-option span { display: grid; gap: 4px; }
+.difficulty-option small { font-size: .72rem; }
+
+.game-panel { max-width: none; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.section-heading h1 { margin: 0; color: #f2d879; font-size: clamp(1.45rem, 4vw, 2rem); }
+.section-heading .eyebrow { margin: 0 0 7px; }
+.attempt-counter {
+  padding: 8px 10px;
+  background: var(--slot);
+  border: 1px solid #71845f;
+  white-space: nowrap;
+}
+.status-message { min-height: 24px; margin: 15px 0; color: var(--muted); line-height: 1.5; }
+.status-message.error { color: #ffb4a8; }
+#game-controls > label { margin-bottom: 8px; }
+.suggestions { display: grid; gap: 5px; margin-top: 7px; }
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  text-align: left;
+  background: var(--slot);
+}
+.item-icon { width: 38px; height: 38px; object-fit: contain; image-rendering: pixelated; flex: 0 0 auto; }
+.guess-board { display: grid; gap: 9px; margin-top: 20px; }
+.guess-row-card {
+  display: grid;
+  grid-template-columns: minmax(145px, 1.2fr) repeat(6, minmax(78px, 1fr));
+  gap: 5px;
+}
+.guess-name, .feedback-cell {
+  min-width: 0;
+  padding: 8px 6px;
+  border: 2px solid #101910;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: var(--slot);
+  font-size: .76rem;
+}
+.guess-name { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; }
+.guess-name .item-icon { width: 32px; height: 32px; }
+.feedback-cell { display: grid; align-content: center; gap: 3px; min-height: 66px; }
+.feedback-cell strong { font-size: .68rem; }
+.feedback-cell span { max-height: 86px; overflow: auto; font-size: .67rem; }
+.feedback-cell.green { background: var(--green); }
+.feedback-cell.yellow { background: var(--yellow); }
+.feedback-cell.red { background: var(--red); }
+.feedback-cell.unknown { background: #39433a; color: #d3d8cc; }
+.rules-panel { margin-top: 20px; }
+.rules-panel p { margin: 8px 0; line-height: 1.6; color: #d7ddcb; }
+.swatch { display: inline-block; padding: 2px 5px; border: 1px solid #ddd; }
+.swatch.green { background: var(--green); }
+.swatch.yellow { background: var(--yellow); }
+.swatch.red { background: var(--red); }
+.swatch.unknown { background: #39433a; }
+
+.recipe-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0; }
+.secondary-button { padding: 8px 12px; background: #394a36; }
+.recipe-layout { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); gap: 24px; }
+.recipe-workbench, .ingredient-panel { min-width: 0; }
+.crafting-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(56px, 76px));
+  gap: 8px;
+  width: fit-content;
+  padding: 10px;
+  border: 3px solid #121a13;
+  background: #384637;
+}
+.crafting-slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 5px;
+  background: #78816c;
+  border-color: #a7ad95 #3b4638 #3b4638 #a7ad95;
+  color: #46513e;
+  font-size: 1.4rem;
+}
+.crafting-slot .item-icon { width: 80%; height: 80%; }
+.recipe-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.recipe-result { display: flex; align-items: center; gap: 10px; min-height: 54px; margin-top: 12px; color: #f2d879; }
+.recipe-output-icon { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.ingredient-panel > p { margin: 0 0 12px; font-size: .8rem; }
+.ingredient-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 7px;
+  max-height: 420px;
+  overflow: auto;
+  padding: 4px;
+}
+.ingredient-item {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  min-height: 84px;
+  padding: 7px;
+  background: var(--slot);
+  text-align: center;
+}
+.ingredient-item.selected { border-color: #f2d879; box-shadow: inset 0 0 0 1px #f2d879; }
+.ingredient-item img { width: 38px; height: 38px; }
+.ingredient-item span { font-size: .68rem; line-height: 1.25; }
+.silhouette-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 5px;
+  margin: 12px 0 20px;
+  padding: 10px;
+  border: 1px solid var(--panel-edge);
+  background: var(--slot);
+}
+.silhouette { display: grid; place-items: center; min-height: 44px; }
+.silhouette img { width: 38px; height: 38px; object-fit: contain; filter: brightness(0); }
+.egg-panel { margin-top: 24px; border-top: 1px solid var(--panel-edge); padding-top: 18px; }
+.egg-panel p { margin: 4px 0 10px; }
+.egg-collection { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.egg-collection li { padding: 6px 9px; border: 1px solid #9a8852; background: #493c20; font-size: .8rem; }
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 18px;
+  color: var(--muted);
+  font-size: .72rem;
+  text-align: center;
+}
+.site-footer a { color: #f2d879; }
+
+body[data-colorblind="true"] .feedback-cell.green::before { content: "✓ "; }
+body[data-colorblind="true"] .feedback-cell.yellow::before { content: "≈ "; }
+body[data-colorblind="true"] .feedback-cell.red::before { content: "× "; }
+body[data-colorblind="true"] .feedback-cell { border-style: dashed; }
+
+@media (max-width: 900px) {
+  .guess-row-card { grid-template-columns: minmax(125px, 1fr) repeat(3, minmax(80px, 1fr)); }
+  .recipe-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .site-header { align-items: flex-start; flex-direction: column; }
+  .accessibility-controls { flex-wrap: wrap; }
+  .difficulty-picker { flex-direction: column; }
+  .mode-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode-card { min-height: 122px; padding: 11px; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .guess-row-card { grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1fr)); }
+  .guess-name { grid-column: 1 / -1; justify-content: flex-start; }
+  .recipe-toolbar { align-items: flex-start; flex-direction: column; }
+  .crafting-grid { grid-template-columns: repeat(3, minmax(56px, 72px)); }
+  .ingredient-palette { grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 360px; }
+}

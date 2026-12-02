@@ -1,0 +1,1 @@
+"""Migraciones automáticas del esquema de base de datos."""

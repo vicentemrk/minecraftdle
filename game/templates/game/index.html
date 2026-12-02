@@ -1,0 +1,151 @@
+<!-- Estructura accesible para perfil, selección de modo y partida diaria. -->
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b29">
+  <title>Minecraftdle</title>
+  <link rel="stylesheet" href="{% static 'game/game.css' %}">
+  <script src="{% static 'game/game.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">MINECRAFTDLE</a>
+    <div id="player-card" class="player-card" hidden>
+      <span id="avatar-fallback" class="avatar-fallback" aria-hidden="true"></span>
+      <img id="player-avatar" alt="" width="44" height="44" hidden>
+      <span class="player-details">
+        <strong id="player-name"></strong>
+        <small id="profile-note">Nickname guardado localmente</small>
+      </span>
+    </div>
+    <div class="accessibility-controls">
+      <label class="toggle"><input id="colorblind-toggle" type="checkbox"> Modo daltónico</label>
+      <label class="toggle"><input id="sound-toggle" type="checkbox"> Sonidos</label>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="profile-screen" class="screen panel" aria-labelledby="welcome-title">
+      <p class="eyebrow">RETOS DIARIOS DE MINECRAFT · REINICIO 00:00 UTC</p>
+      <h1 id="welcome-title">Entra a tu mundo</h1>
+      <p>Escribe tu nickname para guardar la partida diaria en este navegador. No es una cuenta ni verifica que seas dueño del perfil.</p>
+      <form id="profile-form" class="profile-form">
+        <label for="nickname">Nickname de Minecraft</label>
+        <div class="nickname-row">
+          <input id="nickname" maxlength="16" minlength="3" autocomplete="username" placeholder="Ej. Alex" required>
+          <button id="start-button" type="submit">Continuar</button>
+        </div>
+        <small>La skin es opcional; si no se encuentra, puedes jugar con un avatar genérico.</small>
+      </form>
+      <p id="profile-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="select-screen" class="screen panel" aria-labelledby="select-title" hidden>
+      <button id="back-profile" class="back-button" type="button">← Cambiar nickname</button>
+      <p class="eyebrow">ELIGE TU RETO</p>
+      <h1 id="select-title">¿A qué jugamos, <span id="welcome-name"></span>?</h1>
+      <div id="mode-cards" class="mode-cards">
+        <button class="mode-card selected" type="button" data-mode="block" aria-pressed="true">
+          <span class="mode-icon" data-icon-id="stone">▦</span><strong>Bloques</strong><small>Adivina el bloque del día</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="item" aria-pressed="false">
+          <span class="mode-icon" data-icon-id="diamond">◆</span><strong>Objetos</strong><small>Encuentra el objeto oculto</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="mob" aria-pressed="false">
+          <span class="mode-icon" data-icon-id="creeper" data-icon-mode="mob">♞</span><strong>Criaturas</strong><small>Descubre la criatura secreta</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="crafting" aria-pressed="false">
+          <span class="mode-icon" data-icon-id="crafting_table">✚</span><strong>Crafteo</strong><small>Adivina el resultado</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="recipe" aria-pressed="false">
+          <span class="mode-icon" data-icon-id="crafting_table">▤</span><strong>Descubre la receta</strong><small>Arma recetas en la mesa 3×3</small>
+        </button>
+      </div>
+      <fieldset class="difficulty-picker">
+        <legend>Dificultad</legend>
+        <label class="difficulty-option selected">
+          <input type="radio" name="difficulty" value="normal" checked>
+          <span><strong>Normal</strong><small id="normal-description">Sin límite de intentos</small></span>
+        </label>
+        <label class="difficulty-option">
+          <input type="radio" name="difficulty" value="hard">
+          <span><strong>Difícil</strong><small id="hard-description">Máximo 6 intentos</small></span>
+        </label>
+      </fieldset>
+      <button id="play-button" class="primary-button" type="button">Entrar al reto</button>
+    </section>
+
+    <section id="game-screen" class="screen" aria-labelledby="challenge-title" hidden>
+      <button id="back-selector" class="back-button" type="button">← Cambiar juego</button>
+      <section class="panel game-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="challenge-date">RETO DE HOY</p>
+            <h1 id="challenge-title">Cargando reto…</h1>
+          </div>
+          <span id="attempt-count" class="attempt-counter"></span>
+        </div>
+        <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+        <div id="word-game" hidden>
+          <div id="game-controls">
+            <label id="guess-prompt" for="guess-input">Busca un elemento</label>
+            <div class="guess-row">
+              <input id="guess-input" autocomplete="off" placeholder="Escribe para buscar..." aria-controls="suggestions">
+            </div>
+            <div id="suggestions" class="suggestions" role="listbox" aria-label="Resultados"></div>
+          </div>
+          <div id="guess-board" class="guess-board" aria-live="polite"></div>
+        </div>
+
+        <div id="recipe-game" hidden>
+          <div class="recipe-toolbar">
+            <strong id="recipe-progress">0/0 recetas descubiertas</strong>
+            <button id="silhouette-toggle" class="secondary-button" type="button" hidden>Mostrar siluetas</button>
+          </div>
+          <div id="silhouette-board" class="silhouette-board" hidden aria-label="Siluetas de respuestas"></div>
+          <div class="recipe-layout">
+            <section class="recipe-workbench" aria-labelledby="workbench-title">
+              <h2 id="workbench-title">Mesa de crafteo</h2>
+              <div id="crafting-grid" class="crafting-grid" aria-label="Cuadrícula de crafteo"></div>
+              <div class="recipe-actions">
+                <button id="clear-grid" class="secondary-button" type="button">Limpiar mesa</button>
+                <button id="craft-button" class="primary-button" type="button">Craftear</button>
+              </div>
+              <div id="recipe-result" class="recipe-result" aria-live="polite"></div>
+            </section>
+            <section class="ingredient-panel" aria-labelledby="ingredients-title">
+              <h2 id="ingredients-title">Ingredientes disponibles</h2>
+              <p class="muted">Puedes reutilizarlos. Arrastra un ingrediente o selecciónalo y toca una casilla.</p>
+              <div id="ingredient-palette" class="ingredient-palette"></div>
+            </section>
+          </div>
+          <section class="egg-panel">
+            <h2>Hallazgos extra</h2>
+            <p class="muted">Las recetas fuera del reto diario son bonus y no cuentan para completarlo.</p>
+            <ul id="egg-collection" class="egg-collection"></ul>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel rules-panel">
+      <h2>Cómo se juega</h2>
+      <p><span class="swatch green">Verde</span> coincidencia exacta ·
+        <span class="swatch yellow">Amarillo</span> coincidencia parcial o valor cercano ·
+        <span class="swatch red">Rojo</span> sin coincidencia ·
+        <span class="swatch unknown">Gris</span> sin dato verificable. Las flechas muestran si el valor real es mayor o menor.</p>
+      <p>Normal permite intentos ilimitados; Difícil termina después de 6. El modo de recetas no penaliza errores y acepta recetas con patrón desplazado y recetas shapeless.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Datos de juego: <a href="https://github.com/PrismarineJS/minecraft-data">PrismarineJS</a> y estadísticas verificadas de 26.1.</span>
+    <span>Iconos: <a href="https://rendermite.dev/">Rendermite</a> · Criaturas: <a href="https://mc-api.bisai.dev/docs">mc-api</a> · Avatar: <a href="https://mc-heads.net/">MCHeads</a></span>
+    <span>Los assets de Minecraft pertenecen a sus titulares; los proveedores enlazados no otorgan derechos sobre ellos.</span>
+  </footer>
+</body>
+</html>

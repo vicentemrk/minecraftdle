@@ -1,0 +1,1 @@
+"""Comandos de gestión disponibles para Minecraftdle."""
